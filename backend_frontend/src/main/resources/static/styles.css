@@ -1,0 +1,550 @@
+/* ========== Theme variables ========== */
+:root {
+    /* Brand */
+    --blue: #174a7c;
+    --blue-dark: #10395f;
+    --ok: #0f766e;
+    --warn: #b7791f;
+    --alarm: #b91c1c;
+
+    /* Surfaces */
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --border: #d8e1ec;
+    --shadow: 0 2px 12px rgba(15, 23, 42, .06);
+
+    /* Text */
+    --text: #17212f;
+    --text-heading: #10395f;
+    --text-label: #405368;
+    --muted: #64748b;
+
+    /* Inputs */
+    --input-bg: #ffffff;
+    --input-border: #b9c6d6;
+
+    /* Table */
+    --table-border: #e5edf5;
+    --table-header-bg: #f7fafc;
+    --table-header-text: #34465c;
+
+    /* Canvas */
+    --canvas-border: #edf2f7;
+    --chart-grid: #e5edf5;
+    --chart-label: #64748b;
+    --chart-line: #174a7c;
+
+    /* Buttons */
+    --btn-secondary: #64748b;
+
+    /* Danmaku */
+    --danmaku-warn-color: #ca8a04;
+    --danmaku-warn-bg: rgba(254, 240, 138, 0.22);
+    --danmaku-warn-border: rgba(202, 138, 4, 0.35);
+    --danmaku-alarm-color: #dc2626;
+    --danmaku-alarm-bg: rgba(254, 202, 202, 0.22);
+    --danmaku-alarm-border: rgba(220, 38, 38, 0.35);
+    --danmaku-glow: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] {
+    --blue: #3b82f6;
+    --blue-dark: #93c5fd;
+    --ok: #2dd4bf;
+    --warn: #fbbf24;
+    --alarm: #f87171;
+
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --border: #334155;
+    --shadow: 0 2px 12px rgba(0, 0, 0, .3);
+
+    --text: #e2e8f0;
+    --text-heading: #93c5fd;
+    --text-label: #94a3b8;
+    --muted: #94a3b8;
+
+    --input-bg: #0f172a;
+    --input-border: #475569;
+
+    --table-border: #334155;
+    --table-header-bg: #1a2640;
+    --table-header-text: #94a3b8;
+
+    --canvas-border: #334155;
+    --chart-grid: #1e293b;
+    --chart-label: #94a3b8;
+    --chart-line: #60a5fa;
+
+    --btn-secondary: #475569;
+
+    --danmaku-warn-color: #fbbf24;
+    --danmaku-warn-bg: rgba(251, 191, 36, 0.18);
+    --danmaku-warn-border: rgba(251, 191, 36, 0.4);
+    --danmaku-alarm-color: #f87171;
+    --danmaku-alarm-bg: rgba(248, 113, 113, 0.18);
+    --danmaku-alarm-border: rgba(248, 113, 113, 0.4);
+    --danmaku-glow: rgba(15, 23, 42, 0.9);
+}
+
+/* ========== Base ========== */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    transition: background .3s, color .3s;
+}
+
+/* ========== Top bar ========== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    padding: 22px 32px;
+    color: #fff;
+    background: var(--blue);
+    transition: background .3s;
+}
+
+[data-theme="dark"] .topbar {
+    background: #1a2744;
+}
+
+.topbar h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+}
+
+.topbar p {
+    margin: 0;
+    color: rgba(255, 255, 255, .82);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.badge {
+    min-width: 104px;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, .18);
+}
+
+.badge.online { background: #0f766e; }
+.badge.offline { background: #6b7280; }
+
+/* Theme toggle button */
+#themeToggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .35);
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background .2s, border-color .2s;
+    flex-shrink: 0;
+}
+
+#themeToggle:hover {
+    background: rgba(255, 255, 255, .22);
+    border-color: rgba(255, 255, 255, .55);
+}
+
+/* ========== Layout ========== */
+.layout {
+    max-width: 1220px;
+    margin: 22px auto 48px;
+    padding: 0 18px;
+}
+
+/* ========== Panels & cards ========== */
+.panel, .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    transition: background .3s, border-color .3s, box-shadow .3s;
+}
+
+.panel {
+    padding: 16px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text-heading);
+    transition: color .3s;
+}
+
+/* ========== Connection panel ========== */
+.connection-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 160px 100px 100px;
+    gap: 12px;
+    align-items: end;
+}
+
+/* ========== Metric cards ========== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.metric {
+    padding: 16px;
+}
+
+.metric span {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.metric strong {
+    font-size: 24px;
+}
+
+/* ========== Statistics summary row ========== */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+    transition: background .3s, border-color .3s;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.stat-card strong {
+    font-size: 18px;
+    color: var(--text);
+}
+
+/* ========== Grid layout ========== */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 16px;
+    align-items: start;
+}
+
+/* Alarm events panel: fixed max-height with own scrollbar */
+.data-panels > .panel:last-child {
+    max-height: 420px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.data-panels > .panel:last-child table {
+    flex: 1;
+    overflow-y: auto;
+    display: block;
+}
+.data-panels > .panel:last-child thead,
+.data-panels > .panel:last-child tbody,
+.data-panels > .panel:last-child tr {
+    display: table;
+    width: 100%;
+    table-layout: auto;
+}
+.data-panels > .panel:last-child thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* ========== Form elements ========== */
+label {
+    display: block;
+    color: var(--text-label);
+    font-size: 13px;
+    transition: color .3s;
+}
+
+input, select {
+    width: 100%;
+    margin-top: 6px;
+    padding: 9px 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    font: inherit;
+    background: var(--input-bg);
+    color: var(--text);
+    transition: background .3s, border-color .3s, color .3s;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: -1px;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    background: var(--blue);
+    color: #fff;
+    padding: 10px 13px;
+    cursor: pointer;
+    font: inherit;
+    transition: background .2s;
+}
+
+button.secondary {
+    background: var(--btn-secondary);
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+/* ========== Thresholds & commands ========== */
+.thresholds {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.thresholds button {
+    grid-column: 1 / -1;
+}
+
+.command-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.inline {
+    display: grid;
+    grid-template-columns: 1fr 80px;
+    gap: 8px;
+}
+
+/* ========== Utilities ========== */
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.level-normal { color: var(--ok); }
+.level-warn { color: var(--warn); }
+.level-alarm { color: var(--alarm); }
+
+/* Breathing-light animation on alarm level card */
+.breathe-warn {
+    animation: breathe-warn-glow 2s ease-in-out infinite;
+}
+.breathe-alarm {
+    animation: breathe-alarm-glow .6s ease-in-out infinite;
+}
+
+@keyframes breathe-warn-glow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(183, 121, 31, 0);
+        border-color: var(--border);
+    }
+    50% {
+        box-shadow: 0 0 18px 4px rgba(183, 121, 31, .35);
+        border-color: var(--warn);
+    }
+}
+
+@keyframes breathe-alarm-glow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(185, 28, 28, 0);
+        border-color: var(--border);
+    }
+    50% {
+        box-shadow: 0 0 22px 6px rgba(185, 28, 28, .45);
+        border-color: var(--alarm);
+    }
+}
+
+/* ========== Canvas ========== */
+canvas {
+    width: 100%;
+    height: 320px;
+    border: 1px solid var(--canvas-border);
+    border-radius: 6px;
+    transition: border-color .3s;
+}
+
+/* ========== Table ========== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid var(--table-border);
+    text-align: left;
+    transition: border-color .3s;
+}
+
+th {
+    background: var(--table-header-bg);
+    color: var(--table-header-text);
+    transition: background .3s, color .3s;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+}
+
+.time-cell {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.92em;
+}
+
+.history-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ========== Danmaku (bullet-comment) alarm overlay ========== */
+.danmaku-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.danmaku-item {
+    position: absolute;
+    white-space: nowrap;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 9px 28px;
+    border-radius: 24px;
+    animation: danmaku-slide linear forwards;
+    will-change: transform;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.danmaku-warn {
+    color: var(--danmaku-warn-color);
+    background: var(--danmaku-warn-bg);
+    border: 1.5px solid var(--danmaku-warn-border);
+    text-shadow:
+        0 0 10px var(--danmaku-glow),
+        0 0 3px var(--danmaku-glow),
+        0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.danmaku-alarm {
+    color: var(--danmaku-alarm-color);
+    background: var(--danmaku-alarm-bg);
+    border: 1.5px solid var(--danmaku-alarm-border);
+    text-shadow:
+        0 0 10px var(--danmaku-glow),
+        0 0 3px var(--danmaku-glow),
+        0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes danmaku-slide {
+    0%   { transform: translateX(100vw); opacity: 0; }
+    4%   { opacity: 1; }
+    92%  { opacity: 1; }
+    100% { transform: translateX(-120%); opacity: 0; }
+}
+
+/* ========== Toast notifications ========== */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+    animation: toast-in .35s ease-out forwards;
+    max-width: 340px;
+    backdrop-filter: blur(6px);
+}
+
+.toast.toast-success { background: rgba(15, 118, 110, .92); }
+.toast.toast-error   { background: rgba(185, 28, 28, .92); }
+.toast.toast-info    { background: rgba(30, 64, 120, .92); }
+.toast.toast-out {
+    animation: toast-out .3s ease-in forwards;
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateX(60px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes toast-out {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(60px); }
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 920px) {
+    .cards, .grid, .connection-grid, .stats-row {
+        grid-template-columns: 1fr;
+    }
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

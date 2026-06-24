@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="820" viewBox="0 0 1300 820">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+    <style>
+      .box { fill:#f7f9fc; stroke:#1f3b57; stroke-width:2; rx:10; }
+      .mcu { fill:#eef7ff; stroke:#0b5f9e; stroke-width:3; rx:12; }
+      .power { fill:#fff7e6; stroke:#9b6500; stroke-width:2; rx:10; }
+      .io { fill:#f0fff4; stroke:#26834a; stroke-width:2; rx:10; }
+      .text { font-family:Arial, "Microsoft YaHei", sans-serif; font-size:24px; fill:#111; }
+      .small { font-family:Arial, "Microsoft YaHei", sans-serif; font-size:18px; fill:#333; }
+      .pin { font-family:Consolas, monospace; font-size:18px; fill:#0b4f7a; }
+      .line { stroke:#333; stroke-width:2.5; fill:none; marker-end:url(#arrow); }
+      .bus { stroke:#0b5f9e; stroke-width:3; fill:none; marker-end:url(#arrow); }
+    </style>
+  </defs>
+
+  <text x="650" y="48" text-anchor="middle" class="text" style="font-size:32px;font-weight:bold">HC32F448 数据采集与告警终端 - 项目功能原理图</text>
+  <text x="650" y="82" text-anchor="middle" class="small">对应程序：ADC采集 + USART2命令通信 + TCA9539三色LED告警</text>
+
+  <rect x="430" y="150" width="360" height="430" class="mcu"/>
+  <text x="610" y="190" text-anchor="middle" class="text" style="font-weight:bold">HC32F448MCTI</text>
+  <text x="610" y="224" text-anchor="middle" class="small">ARM Cortex-M4, LQFP80</text>
+
+  <rect x="80" y="150" width="260" height="130" class="io"/>
+  <text x="210" y="190" text-anchor="middle" class="text">电位器/模拟传感器</text>
+  <text x="210" y="228" text-anchor="middle" class="pin">ADC1_CH10 / PC0</text>
+
+  <rect x="80" y="360" width="260" height="150" class="box"/>
+  <text x="210" y="400" text-anchor="middle" class="text">USB-UART</text>
+  <text x="210" y="438" text-anchor="middle" class="pin">PC10 USART2_TX</text>
+  <text x="210" y="468" text-anchor="middle" class="pin">PC11 USART2_RX</text>
+
+  <rect x="900" y="150" width="250" height="170" class="box"/>
+  <text x="1025" y="190" text-anchor="middle" class="text">TCA9539</text>
+  <text x="1025" y="226" text-anchor="middle" class="small">I2C 扩展 IO</text>
+  <text x="1025" y="264" text-anchor="middle" class="pin">PE1 SCL / PE0 SDA</text>
+  <text x="1025" y="294" text-anchor="middle" class="pin">PB15 RESET</text>
+
+  <rect x="910" y="410" width="230" height="145" class="io"/>
+  <text x="1025" y="450" text-anchor="middle" class="text">三色告警 LED</text>
+  <text x="1025" y="488" text-anchor="middle" class="small">蓝：正常</text>
+  <text x="1025" y="518" text-anchor="middle" class="small">黄：预警  红：报警</text>
+
+  <rect x="430" y="635" width="360" height="100" class="power"/>
+  <text x="610" y="676" text-anchor="middle" class="text">3.3V 电源 / GND</text>
+  <text x="610" y="708" text-anchor="middle" class="small">开发板供电，VCC范围 1.8V~3.6V</text>
+
+  <rect x="80" y="600" width="260" height="120" class="box"/>
+  <text x="210" y="646" text-anchor="middle" class="text">SWD/JTAG 下载调试</text>
+  <text x="210" y="682" text-anchor="middle" class="small">下载程序、在线调试</text>
+
+  <path class="line" d="M340,215 C380,215 390,215 430,215"/>
+  <path class="bus" d="M430,435 C385,435 380,435 340,435"/>
+  <path class="bus" d="M790,245 C840,245 850,245 900,245"/>
+  <path class="line" d="M1025,320 L1025,410"/>
+  <path class="line" d="M610,635 L610,580"/>
+  <path class="line" d="M340,660 C380,660 395,560 430,540"/>
+
+  <text x="360" y="205" class="small">模拟电压</text>
+  <text x="350" y="425" class="small">串口数据/命令</text>
+  <text x="805" y="230" class="small">I2C控制</text>
+  <text x="1040" y="368" class="small">IO输出</text>
+</svg>
+

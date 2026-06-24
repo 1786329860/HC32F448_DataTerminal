@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HC32F448 智能数据采集与告警终端</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <h1>HC32F448 智能数据采集与告警终端</h1>
+        <p>ADC 采集 · USART2 串口 · LED 告警 · Java 后端 · Web 可视化</p>
+    </div>
+    <div class="topbar-right">
+        <button id="themeToggle" title="切换明暗主题">&#9789;</button>
+        <div id="deviceBadge" class="badge offline">未连接</div>
+    </div>
+</header>
+
+<main class="layout">
+    <section class="panel connection">
+        <div class="panel-title">
+            <h2>设备连接</h2>
+            <button id="refreshPorts">刷新端口</button>
+        </div>
+        <div class="connection-grid">
+            <label>
+                串口端口
+                <select id="portSelect"></select>
+            </label>
+            <label>
+                波特率
+                <input id="baudRate" type="number" value="115200">
+            </label>
+            <button id="connectBtn">连接</button>
+            <button id="disconnectBtn" class="secondary">断开</button>
+        </div>
+        <p id="statusText" class="muted">请选择开发板对应 COM 口，默认 115200 8N1。</p>
+    </section>
+
+    <section class="cards">
+        <article class="metric">
+            <span>当前电压</span>
+            <strong id="mv">-- mV</strong>
+        </article>
+        <article class="metric">
+            <span>ADC Raw</span>
+            <strong id="raw">--</strong>
+        </article>
+        <article class="metric">
+            <span>告警等级</span>
+            <strong id="level" class="level-normal">--</strong>
+        </article>
+        <article class="metric">
+            <span>更新时间</span>
+            <strong id="time">--</strong>
+        </article>
+    </section>
+
+    <section class="stats-row">
+        <article class="stat-card">
+            <span>最高电压</span>
+            <strong id="statMax">--</strong>
+        </article>
+        <article class="stat-card">
+            <span>最低电压</span>
+            <strong id="statMin">--</strong>
+        </article>
+        <article class="stat-card">
+            <span>平均电压</span>
+            <strong id="statAvg">--</strong>
+        </article>
+        <article class="stat-card">
+            <span>告警次数</span>
+            <strong id="statAlarmCount">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>正常率</span>
+            <strong id="statNormalRate">--</strong>
+        </article>
+    </section>
+
+    <section class="grid">
+        <article class="panel chart-panel">
+            <div class="panel-title">
+                <h2>实时电压曲线</h2>
+                <button id="clearHistory" class="secondary">清空历史</button>
+            </div>
+            <canvas id="chart" width="960" height="320"></canvas>
+        </article>
+
+        <article class="panel controls">
+            <h2>控制命令</h2>
+            <div class="thresholds">
+                <label>
+                    预警阈值 warn(mV)
+                    <input id="warn" type="number" min="0" max="3300" value="1800">
+                </label>
+                <label>
+                    报警阈值 alarm(mV)
+                    <input id="alarm" type="number" min="1" max="3300" value="2600">
+                </label>
+                <button id="setThreshold">写入阈值</button>
+            </div>
+            <div class="command-buttons">
+                <button data-command="HELP">HELP</button>
+                <button data-command="GET">GET</button>
+                <button data-command="START">START</button>
+                <button data-command="STOP">STOP</button>
+                <button id="periodBtn">PERIOD</button>
+            </div>
+            <label>
+                上报周期(ms)
+                <input id="period" type="number" min="100" max="5000" value="100">
+            </label>
+            <label>
+                自定义命令
+                <div class="inline">
+                    <input id="customCommand" type="text" placeholder="例如 LED R ON">
+                    <button id="sendCustom">发送</button>
+                </div>
+            </label>
+            <p id="commandResult" class="muted">命令结果会显示在这里。</p>
+        </article>
+    </section>
+
+    <section class="grid data-panels">
+        <article class="panel">
+            <div class="panel-title">
+                <h2>历史数据</h2>
+                <div class="history-actions">
+                    <button id="exportExcel" class="secondary">导出 Excel</button>
+                    <span class="muted">最近 1000 条以内</span>
+                </div>
+            </div>
+            <table>
+                <thead>
+                <tr>
+                    <th>时间</th>
+                    <th>raw</th>
+                    <th>mv</th>
+                    <th>level</th>
+                    <th>warn</th>
+                    <th>alarm</th>
+                </tr>
+                </thead>
+                <tbody id="historyBody">
+                <tr><td colspan="6" class="empty">暂无数据，请连接开发板。</td></tr>
+                </tbody>
+            </table>
+        </article>
+
+        <article class="panel">
+            <div class="panel-title">
+                <h2>告警事件</h2>
+                <span class="muted">自动记录</span>
+            </div>
+            <table>
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>等级</th>
+                    <th>开始</th>
+                    <th>结束</th>
+                    <th>持续</th>
+                </tr>
+                </thead>
+                <tbody id="eventBody">
+                <tr><td colspan="5" class="empty">暂无告警事件。</td></tr>
+                </tbody>
+            </table>
+        </article>
+    </section>
+</main>
+
+<!-- Danmaku alarm overlay: messages slide across screen when WARN/ALARM sustained -->
+<div id="danmakuOverlay" class="danmaku-overlay" aria-hidden="true"></div>
+
+<!-- Toast notification container (top-right) -->
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>

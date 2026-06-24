@@ -1,0 +1,31 @@
+# ========================================
+# HC32F448 DataTerminal - .gitignore
+# ========================================
+
+# --- Maven / Build Tools ---
+tools/
+
+# --- Java Backend Build Output ---
+backend_frontend/target/
+
+# --- Keil MDK Build Output ---
+MDK/output/
+MDK/*.log
+MDK/*.uvguix.*
+MDK/HC32F448.SFR
+
+# --- Altium Generated Files ---
+*.PrjPcbStructure
+__Previews/
+
+# --- OS Files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- IDE Files ---
+.idea/
+*.iml
+.vscode/
+*.suo
+*.user

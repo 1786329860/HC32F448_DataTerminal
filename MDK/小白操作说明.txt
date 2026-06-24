@@ -1,0 +1,27 @@
+你只需要操作这个工程：
+D:\XHSC XHCode V1.10.2 Setup\XHSC XHCode\2\MDK\2.uvprojx
+
+我已经把代码改在工程内部：
+D:\XHSC XHCode V1.10.2 Setup\XHSC XHCode\2\MDK\source\main.c
+
+Keil 工程 2.uvprojx 已经引用这个 main.c，所以你不用手动添加代码文件。
+
+最简单操作：
+1. 双击本目录下的“打开Keil工程.bat”
+   或者直接双击“2.uvprojx”
+2. Keil 打开后，点 Build / Rebuild。
+3. 确认底部显示 0 Error(s), 0 Warning(s)。
+4. 点 Download 烧录到开发板。
+5. 打开串口助手，115200，8N1。
+6. 复位开发板，应该看到 BOOT 信息。
+7. 依次发送：
+   I2C
+   GET
+   LED R ON
+   LED Y ON
+   LED B ON
+   LED ALL OFF
+
+注意：
+如果串口助手没有勾选“发送新行/加回车换行”，现在也能执行短命令。
+如果 I2C 命令看不到 Found 0xE8 / 0x74，优先检查开发板跳线、供电和 J21/I2C 相关连接。
